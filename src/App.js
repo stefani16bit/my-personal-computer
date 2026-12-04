@@ -1,22 +1,24 @@
-import React, { useEffect, useRef, useState } from "react";
+import './App.css';
 
-import "./App.css";
+import React, {
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 
-import IconDisplay from "./components/IconDisplay";
-import Clock from "./components/Clock";
-import TaskBarAppDisplay from "./components/TaskBarAppDisplay";
-import Volume from "./components/Volume";
-import Clippy from "./components/Clippy";
-
-import Terminal from "./apps/Terminal/Terminal";
-import Txt from "./apps/Txt/Txt";
-import MyPc from "./apps/MyPc/MyPc";
-import Doom from "./apps/Doom/Doom";
-import Paint from "./apps/Paint/Paint";
-
-import { useAppsManager } from "./context/AppsManagerContext";
-import { usePopUpsManager } from "./context/PopUpsManagerContext";
-import Browser from "./apps/Browser/Browser";
+import Browser from './apps/Browser/Browser';
+import Doom from './apps/Doom/Doom';
+import MyPc from './apps/MyPc/MyPc';
+import Paint from './apps/Paint/Paint';
+import Terminal from './apps/Terminal/Terminal';
+import Txt from './apps/Txt/Txt';
+import Clippy from './components/Clippy';
+import Clock from './components/Clock';
+import IconDisplay from './components/IconDisplay';
+import TaskBarAppDisplay from './components/TaskBarAppDisplay';
+import Volume from './components/Volume';
+import { useAppsManager } from './context/AppsManagerContext';
+import { usePopUpsManager } from './context/PopUpsManagerContext';
 
 const DESKTOP_WIDTH = 800;
 const DESKTOP_HEIGHT = 600;
@@ -65,7 +67,7 @@ function App() {
 					})
 				);
 			}
-		}
+	}
 
 		return () => {
 			registeredStateListeners.forEach((removeListener) => removeListener());
@@ -137,7 +139,7 @@ function App() {
 								})}
 							</div>
 
-							<img className="computer-screen-background" src="icons/bg1.gif" style={{ width: "100%", height: "100%", overflow: "hidden" }} />
+							<img className="computer-screen-background" src="icons/bg1.png" style={{ width: "100%", height: "100%", overflow: "hidden" }} />
 
 							<div
 								className="computer-screen-icons-container"
@@ -153,9 +155,8 @@ function App() {
 									desktopHeight={DESKTOP_HEIGHT}
 									taskbarHeight={TASKBAR_HEIGHT}
 								/>
-								<IconDisplay icon="icons/bin.png" title="bin" x={14.5} y={6.5} />
-								<IconDisplay icon="icons/windows-folder.png" title="folder" x={14.5} y={2} />
-								<IconDisplay icon="icons/mp4.png" title="0x.mp4" x={14.5} y={3} />
+								<IconDisplay icon="icons/bin.png" title="bin" x={14.3} y={6.3} />
+								<IconDisplay icon="icons/windows-folder.png" title="folder" x={14.3} y={2} />
 								<IconDisplay
 									icon="icons/spotify.png"
 									title="spotify"
@@ -175,7 +176,7 @@ function App() {
 								<IconDisplay icon="icons/steam.png" title="steam" x={0} y={4} href="https://steamcommunity.com/profiles/76561198316392663" />
 
 								<Terminal
-									iconX={14.5}
+									iconX={14.3}
 									iconY={0}
 									ref={terminalRef}
 									parentRef={appsDisplayParentRef}
@@ -193,7 +194,7 @@ function App() {
 									taskbarHeight={TASKBAR_HEIGHT}
 								/>
 								<MyPc
-									iconX={14.5}
+									iconX={14.3}
 									iconY={1}
 									ref={myPcRef}
 									parentRef={appsDisplayParentRef}
@@ -202,7 +203,7 @@ function App() {
 									taskbarHeight={TASKBAR_HEIGHT}
 								/>
 								<Doom
-									iconX={13}
+									iconX={11}
 									iconY={1}
 									ref={doomRef}
 									parentRef={appsDisplayParentRef}
@@ -211,7 +212,7 @@ function App() {
 									taskbarHeight={TASKBAR_HEIGHT}
 								/>
 								<Paint
-									iconX={13}
+									iconX={12}
 									iconY={2}
 									ref={paintRef}
 									parentRef={appsDisplayParentRef}
@@ -231,7 +232,6 @@ function App() {
 									marginTop: "542px",
 									marginLeft: "10px",
 									fontSize: "12px",
-									fontWeight: "bold",
 									color: "white",
 								}}
 							>
@@ -243,7 +243,7 @@ function App() {
 					)}
 				</div>
 				<div className="computer-button-container">
-					<div className="computer-button-light" style={!isScreenTurnedOn ? {} : { backgroundColor: "red", boxShadow: "0px 0px 25px 1px red" }}></div>
+					<div className={isScreenTurnedOn ? "computer-button-light off" : "computer-button-light"}></div>
 					<button className="computer-button" onClick={handleToggleScreen}></button>
 				</div>
 			</div>
@@ -251,29 +251,7 @@ function App() {
 			<div className="computer-stand"></div>
 
 			<div className="computer-case">
-				<div className="computer-diskhat-container" style={{ height: "100%", width: "100%" }}>
-					<div className="computer-diskhat">
-						<div className="computer-diskhat-input-container">
-							<div className="computer-diskhat-input">
-								<div className="computer-diskhat-input-2"></div>
-							</div>
-
-							<div className="computer-diskhat-button-container" style={{ height: "100px", width: "300px", position: "absolute" }}>
-								<div className="computer-diskhat-button"></div>
-							</div>
-						</div>
-					</div>
-				</div>
-
-				<div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", alignItems: "center", paddingTop: "30px" }}>
-					<div className="computer-turn-button-container">
-						<button className="computer-turn-button"></button>
-					</div>
-
-					<div className="computer-case-fans-container">
-						<img src="icons/fans.png" style={{ width: "279px", height: "80px" }}></img>
-					</div>
-				</div>
+				<button className="computer-turn-button"></button>
 			</div>
 		</div>
 	);

@@ -14,6 +14,24 @@
 	scale: calc(var(--initial-scale) + var(--scale-multiplier) * var(--scale-offset-index));
 }
 
+.main {
+	filter: hue-rotate(3deg) brightness(0.9) blur(0.3px);
+	background: repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.15) 0px,
+    rgba(0,0,0,0.15) 1px,
+    transparent 2px
+  );
+    z-index: 9999;
+  animation: noise 0.1s infinite;
+}
+
+@keyframes noise {
+  0% { background-position: 0 0; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0 0; }
+}
+
 .lock-computer-screen-container {
 	width: 800px;
 	height: 562px;
@@ -49,52 +67,91 @@
 	width: 1000px;
 	height: 770px;
 	min-height: 770px;
-	background-color: rgb(205, 198, 179);
+	background: url("./assets/casing/monitor.png") 0 0 / 100% 100% no-repeat;
+	image-rendering: pixelated;
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	flex-direction: column;
-	border-radius: 5px;
-	box-shadow: inset 0px 2px 0px 8px rgb(182, 175, 158);
 }
 .computer-screen {
 	width: 800px;
 	height: 600px;
 	display: flex;
-	border-radius: 2px;
-	border: 25px solid rgb(145, 137, 115);
+	border: 25px solid transparent;
+	background-clip: padding-box;
+	image-rendering: auto;
 }
 
 .computer-button-container {
 	display: flex;
 	justify-content: right;
+	align-items: center;
 	position: relative;
 	height: 50px;
 	width: 100%;
-	right: 75px;
-	top: 35px;
-	gap: 10px;
+	right: 80px;
+	top: 10px;
+	gap: 20px;
 }
 
 .computer-button-light {
-	width: 15px;
-	height: 15px;
-	background-color: #00ff37;
-	border: none;
-	border-radius: 20px;
-	box-shadow: 0px 0px 25px 3px #05d432;
+	--led: #00ff37;
+	--led-shine: #c8ffd4;
+	--led-glow: rgba(0, 255, 55, 0.35);
+	width: 10px;
+	height: 10px;
+	background: linear-gradient(var(--led-shine), var(--led-shine)) 0 0 / 5px 5px no-repeat, var(--led);
+	box-shadow:
+		0 -5px 0 0 #3d3a33,
+		0 5px 0 0 #3d3a33,
+		-5px 0 0 0 #3d3a33,
+		5px 0 0 0 #3d3a33,
+		0 -10px 0 0 var(--led-glow),
+		0 10px 0 0 var(--led-glow),
+		-10px 0 0 0 var(--led-glow),
+		10px 0 0 0 var(--led-glow),
+		-5px -5px 0 0 var(--led-glow),
+		5px -5px 0 0 var(--led-glow),
+		-5px 5px 0 0 var(--led-glow),
+		5px 5px 0 0 var(--led-glow);
+}
+
+.computer-button-light.off {
+	--led: #ff2b2b;
+	--led-shine: #ffc4c4;
+	--led-glow: rgba(255, 43, 43, 0.35);
 }
 
 .computer-button {
 	width: 80px;
-	background-color: rgb(205, 198, 179);
-	border-radius: 3px;
-	border-color: rgb(128, 123, 112);
-	box-shadow: inset 0px 0px 0px 8px rgb(172, 166, 150);
+	height: 40px;
+	padding: 0;
+	background-color: #cdc6b3;
+	border: none;
+	border-radius: 0;
+	box-shadow:
+		inset -5px -5px 0 0 #918973,
+		inset 5px 5px 0 0 #ece8da,
+		0 -5px 0 0 #3d3a33,
+		0 5px 0 0 #3d3a33,
+		-5px 0 0 0 #3d3a33,
+		5px 0 0 0 #3d3a33;
 }
 
 .computer-button:hover {
 	cursor: url(http://www.rw-designer.com/cursor-extern.php?id=151740), auto;
+}
+
+.computer-button:active {
+	background-color: #b6af9e;
+	box-shadow:
+		inset 5px 5px 0 0 #807b70,
+		inset -5px -5px 0 0 #ddd7c5,
+		0 -5px 0 0 #3d3a33,
+		0 5px 0 0 #3d3a33,
+		-5px 0 0 0 #3d3a33,
+		5px 0 0 0 #3d3a33;
 }
 
 .shadow {
@@ -103,7 +160,6 @@
 	height: 600px;
 	top: 52px;
 	z-index: 20000;
-	box-shadow: inset 0px 0px 50px 0 #1a3565;
 	pointer-events: none;
 }
 
@@ -113,104 +169,57 @@
 	height: 600px;
 	top: 52px;
 	z-index: 10000;
-	box-shadow: 0px 0px 600px 0 #7caaff;
 	pointer-events: none;
+	animation: glowPulse 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 200px 0 #ffffff;
+    opacity: 0.6;
+  }
+  50% {
+    box-shadow: 0 0 900px 0 #ffffff;
+    opacity: 100%;
+  }
+  100% {
+    box-shadow: 0 0 200px 0 #ffffff;
+    opacity: 0.6;
+  }
 }
 
 .computer-stand {
 	display: flex;
-	height: 50px;
-	min-height: 50px;
+	height: 55px;
+	min-height: 55px;
 	width: 500px;
-	border-radius: 150px 150px 0 0;
-	background-color: rgb(205, 198, 179);
-	box-shadow: inset 0px 10px 1px 6px rgb(145, 137, 115);
+	background: url("./assets/casing/stand.png") 0 0 / 100% 100% no-repeat;
+	image-rendering: pixelated;
 }
 
 .computer-case {
 	display: flex;
+	justify-content: flex-end;
+	align-items: flex-start;
 	height: 200px;
 	min-height: 200px;
 	width: 1000px;
-	background-color: rgb(205, 198, 179);
-	margin-top: 5px;
-	border-radius: 5px;
-	box-shadow: inset 0px 12px 0px 8px rgb(172, 166, 150);
-}
-
-.computer-diskhat {
-	display: flex;
-	height: 100px;
-	width: 300px;
-	background-color: rgb(182, 175, 158);
-	border-radius: 5px;
-	margin: 40px;
-	justify-content: center;
-	align-items: center;
-	flex-direction: column;
-}
-
-.computer-diskhat-input-container {
-	height: 100px;
-	width: 300px;
-	position: absolute;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	border-radius: 5px;
-	border: 2px solid rgb(145, 137, 115);
-	box-shadow: inset 0px 8px 0px 0px rgb(128, 123, 112);
-}
-
-.computer-diskhat-input {
-	display: flex;
-	height: 20px;
-	width: 250px;
-	background-color: rgb(128, 123, 112);
-	border-radius: 5px;
-	justify-content: center;
-	align-items: center;
-	box-shadow: inset 0px 8px 0px 0px rgb(101, 97, 88);
-}
-
-.computer-diskhat-input-2 {
-	display: flex;
-	height: 40px;
-	width: 80px;
-	background-color: rgb(128, 123, 112);
-	border-radius: 5px;
-	box-shadow: inset 0px 8px 0px 0px rgb(101, 97, 88);
-}
-
-.computer-diskhat-button {
-	display: flex;
-	height: 10px;
-	width: 40px;
-	background-color: rgb(128, 123, 112);
-	border-radius: 2px;
-	position: absolute;
-	left: 250px;
-	top: 80px;
-}
-
-.computer-turn-button-container {
-	display: flex;
-	padding-left: 140px;
+	background: url("./assets/casing/case.png") 0 0 / 100% 100% no-repeat;
+	image-rendering: pixelated;
 }
 
 .computer-turn-button {
 	width: 50px;
 	height: 50px;
-	background-color: rgb(205, 198, 179);
-	border: 1px solid rgb(119, 115, 104);
-	border-radius: 30px;
-	box-shadow: inset 0px 0px 0px 5px rgb(172, 166, 150);
+	margin: 40px 40px 0 0;
+	padding: 0;
+	border: none;
+	background: url("./assets/casing/power-button.png") 0 0 / 200% 100% no-repeat;
 	cursor: url(http://www.rw-designer.com/cursor-extern.php?id=151727), auto;
 }
 
-.computer-case-fans-container {
-	display: flex;
-	padding-right: 45px;
+.computer-turn-button:active {
+	background-position: 100% 0;
 }
 
 .computer-screen-icons-container img:hover {
