@@ -1,4 +1,4 @@
-import Tool from "./Tool";
+import Tool from './Tool';
 
 class CanTool extends Tool {
 	constructor(paintRendererRef) {
@@ -32,12 +32,10 @@ class CanTool extends Tool {
 
 		this.visitedPixels[`${x}:${y}`] = true;
 
-		setTimeout(() => {
 			this.#floodFill(x - 1, y);
 			this.#floodFill(x + 1, y);
 			this.#floodFill(x, y - 1);
 			this.#floodFill(x, y + 1);
-		}, 200);
 
 		this.paintRendererRef.current.paintPixel(x, y);
 	}
@@ -53,7 +51,7 @@ class CanTool extends Tool {
 	}
 
 	onToolActivated() {
-		document.body.style.cursor = "url('./icons/mspaint-can.png'), auto";
+		document.body.style.cursor = "url('./icons/mspaint-can.png') 2 18, auto";
 	}
 
 	onToolDisabled() {

@@ -19,12 +19,12 @@ function PaintRenderer({ appCoreRef }) {
 	const canvasRef = useRef(null);
 	const paintRendererRef = useRef(null);
 
-	const tools = {
+	const [tools] = useState(() => ({
 		pencil: new PencilTool(paintRendererRef),
 		eraser: new EraserTool(paintRendererRef),
 		can: new CanTool(paintRendererRef),
 		colorPicker: new ColorPickerTool(paintRendererRef),
-	};
+	}));
 
 	function paintPixel(x, y, color) {
 		canvasContext2D.fillStyle = color || selectedPixelColor;
@@ -44,16 +44,62 @@ function PaintRenderer({ appCoreRef }) {
 		return canvasContext2D.getImageData(x * CANVAS_RESOLUTION, y * CANVAS_RESOLUTION, 1, 1).data;
 	}
 
-	function getPixelFromMousePosition(event) {
-		let { left, top } = canvasRef.current.getBoundingClientRect();
+	function getPixelFromMousePosition(event, clampToCanvas = true) {
+		const { left, top, width, height } = canvasRef.current.getBoundingClientRect();
 
-		let x = Math.floor((event.pageX - left) / CANVAS_RESOLUTION);
-		let y = Math.floor((event.pageY - top) / CANVAS_RESOLUTION);
+		const canvasX = ((event.clientX - left) / width) * CANVAS_WIDTH;
+		const canvasY = ((event.clientY - top) / height) * CANVAS_HEIGHT;
 
-		x = Math.floor(Math.min(Math.max(x, 0), CANVAS_WIDTH / CANVAS_RESOLUTION));
-		y = Math.floor(Math.min(Math.max(y, 0), CANVAS_HEIGHT / CANVAS_RESOLUTION));
+		const x = Math.floor(canvasX / CANVAS_RESOLUTION);
+		const y = Math.floor(canvasY / CANVAS_RESOLUTION);
 
-		return [x, y];
+		if (!clampToCanvas) {
+			return [x, y];
+		}
+
+		const columns = Math.floor(CANVAS_WIDTH / CANVAS_RESOLUTION);
+		const rows = Math.floor(CANVAS_HEIGHT / CANVAS_RESOLUTION);
+
+		return [Math.min(Math.max(x, 0), columns - 1), Math.min(Math.max(y, 0), rows - 1)];
+	}
+
+	function getPixelsInLine(fromX, fromY, toX, toY) {
+		if (![fromX, fromY, toX, toY].every(Number.isFinite)) {
+			return [];
+		}
+
+		const pixels = [];
+
+		const distanceX = Math.abs(toX - fromX);
+		const distanceY = -Math.abs(toY - fromY);
+		const stepX = fromX < toX ? 1 : -1;
+		const stepY = fromY < toY ? 1 : -1;
+
+		let x = fromX;
+		let y = fromY;
+		let error = distanceX + distanceY;
+
+		while (true) {
+			pixels.push([x, y]);
+
+			if (x === toX && y === toY) {
+				break;
+			}
+
+			const doubleError = 2 * error;
+
+			if (doubleError >= distanceY) {
+				error += distanceY;
+				x += stepX;
+			}
+
+			if (doubleError <= distanceX) {
+				error += distanceX;
+				y += stepY;
+			}
+		}
+
+		return pixels;
 	}
 
 	function setCurrentTool(tool) {
@@ -82,6 +128,7 @@ function PaintRenderer({ appCoreRef }) {
 		setSelectedColor: setSelectedColor,
 		pickPixelColor: pickPixelColor,
 		getPixelFromMousePosition: getPixelFromMousePosition,
+		getPixelsInLine: getPixelsInLine,
 		setCurrentTool: setCurrentTool,
 		rgbToHex: rgbToHex,
 		CANVAS_RESOLUTION: CANVAS_RESOLUTION,
@@ -137,9 +184,9 @@ function PaintRenderer({ appCoreRef }) {
 			currentRef.addEventListener("click", onMouse1Click);
 			currentRef.addEventListener("contextmenu", onMouse2Click);
 			currentRef.addEventListener("mousedown", onMousePressBegin);
-			currentRef.addEventListener("mouseup", onMousePressLeave);
-			currentRef.addEventListener("mousemove", onMouseMove);
 
+			window.addEventListener("mouseup", onMousePressLeave);
+			window.addEventListener("mousemove", onMouseMove);
 			window.addEventListener("resize", onWindowResized);
 			onWindowResized();
 
@@ -147,9 +194,9 @@ function PaintRenderer({ appCoreRef }) {
 				currentRef.removeEventListener("click", onMouse1Click);
 				currentRef.removeEventListener("contextmenu", onMouse2Click);
 				currentRef.removeEventListener("mousedown", onMousePressBegin);
-				currentRef.removeEventListener("mouseup", onMousePressLeave);
-				currentRef.removeEventListener("mousemove", onMouseMove);
 
+				window.removeEventListener("mouseup", onMousePressLeave);
+				window.removeEventListener("mousemove", onMouseMove);
 				window.removeEventListener("resize", onWindowResized);
 			};
 		}
@@ -202,7 +249,7 @@ function PaintRenderer({ appCoreRef }) {
 					</button>
 				</div>
 				<div className="html-paint-canvas-container">
-					<canvas id="paint-canvas" ref={canvasRef} width={`${CANVAS_WIDTH}px`} height={`${CANVAS_HEIGHT}px`}></canvas>
+					<canvas id="paint-canvas" ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT}></canvas>
 				</div>
 			</div>
 			<div className="divisor-container">

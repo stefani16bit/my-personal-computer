@@ -12,7 +12,7 @@ class ColorPickerTool extends Tool {
 	}
 
     onToolActivated() {
-		document.body.style.cursor = "url('./icons/mspaint-colorpicker.png'), auto";
+		document.body.style.cursor = "url('./icons/mspaint-colorpicker.png') 1 18, auto";
 	}
 
 	onToolDisabled() {
