@@ -98,7 +98,6 @@
 .computer-button-light {
 	--led: #00ff37;
 	--led-shine: #c8ffd4;
-	--led-glow: rgba(0, 255, 55, 0.35);
 	width: 10px;
 	height: 10px;
 	background: linear-gradient(var(--led-shine), var(--led-shine)) 0 0 / 5px 5px no-repeat, var(--led);
@@ -106,21 +105,12 @@
 		0 -5px 0 0 #3d3a33,
 		0 5px 0 0 #3d3a33,
 		-5px 0 0 0 #3d3a33,
-		5px 0 0 0 #3d3a33,
-		0 -10px 0 0 var(--led-glow),
-		0 10px 0 0 var(--led-glow),
-		-10px 0 0 0 var(--led-glow),
-		10px 0 0 0 var(--led-glow),
-		-5px -5px 0 0 var(--led-glow),
-		5px -5px 0 0 var(--led-glow),
-		-5px 5px 0 0 var(--led-glow),
-		5px 5px 0 0 var(--led-glow);
+		5px 0 0 0 #3d3a33;
 }
 
 .computer-button-light.off {
 	--led: #ff2b2b;
 	--led-shine: #ffc4c4;
-	--led-glow: rgba(255, 43, 43, 0.35);
 }
 
 .computer-button {
