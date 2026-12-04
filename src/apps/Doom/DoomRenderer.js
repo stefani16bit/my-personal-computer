@@ -1,7 +1,9 @@
-import { Helmet } from "react-helmet";
-import "./DoomRenderer.css";
-import { useRef } from "react";
-import { useEffect } from "react";
+import './DoomRenderer.css';
+
+import {
+  useEffect,
+  useRef,
+} from 'react';
 
 function DoomRenderer({ appCoreRef }) {
 	const containerRef = useRef(null);
@@ -19,8 +21,16 @@ function DoomRenderer({ appCoreRef }) {
 		const style = document.createElement("style");
 		style.textContent = `
 			canvas {
+				top: 0 !important;
+				left: 0 !important;
 				width: 100% !important;
 				height: 100% !important;
+			}
+
+			.sidebar-slider,
+			.window .w-2.flex-shrink-0,
+			.pointer-events-none > div:nth-child(n+3) {
+				display: none !important;
 			}
 		`;
 
@@ -61,9 +71,10 @@ function DoomRenderer({ appCoreRef }) {
 				window.dos = Dos(document.getElementById("DOOM-CONTAINER").shadowRoot.querySelector("#DOOM"), {
 					autoStart: true,
 					kiosk: true,
+					lang: "en",
 					noNetworking: true,
 					noCloud: true,
-					url: "https://cdn.dos.zone/custom/dos/doom.jsdos",
+					url: "https://ste16bit.com/doom.jsdos",
 				});
 			`;
 
